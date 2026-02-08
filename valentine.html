@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 25px 15px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 0 25px rgba(255,0,100,0.4);
+      position: relative;
+    }
+
+    h1 {
+      color: #b8003a;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #7a0029;
+      margin-bottom: 10px;
+    }
+
+    .teddies {
+      font-size: 2.5rem;
+      margin: 10px 0;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      height: 160px;
+      position: relative;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+
+    #yesBtn {
+      background: #ff165d;
+      color: #fff;
+      left: 20%;
+      top: 60%;
+    }
+
+    #noBtn {
+      background: #444;
+      color: #fff;
+      left: 55%;
+      top: 60%;
+    }
+
+    .balloon {
+      position: absolute;
+      font-size: 2.2rem;
+      animation: float 5s infinite ease-in-out;
+      opacity: 0.85;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-35px); }
+      100% { transform: translateY(0); }
+    }
+
+    @media (max-width: 360px) {
+      h1 { font-size: 1.6rem; }
+      button { font-size: 0.95rem; padding: 12px 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>💖 Will You Be My Valentine? 💖</h1>
+    <p>You make my heart smile 😍</p>
+
+    <div class="teddies">🧸 🧸 🧸</div>
+
+    <div class="buttons">
+      <button id="yesBtn">YES ❤️</button>
+      <button id="noBtn">NO 💔</button>
+    </div>
+  </div>
+
+  <!-- Floating Balloons -->
+  <div class="balloon" style="left:5%; top:10%;">🎈</div>
+  <div class="balloon" style="left:80%; top:15%;">🎈</div>
+  <div class="balloon" style="left:15%; top:80%;">🎈</div>
+  <div class="balloon" style="left:75%; top:85%;">🎈</div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    function moveButton() {
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = window.innerWidth - btnWidth - 10;
+      const maxY = window.innerHeight - btnHeight - 10;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    // Mobile + Desktop support
+    noBtn.addEventListener("touchstart", moveButton);
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    yesBtn.onclick = () => {
+      document.body.innerHTML = `
+        <div style="text-align:center; padding:20px;">
+          <h1 style="color:#b8003a; font-size:2.2rem;">💖 Yay!!! 💖</h1>
+          <p style="font-size:1.4rem;">Happy Valentine My Love 😘</p>
+          <div style="font-size:3.5rem;">🧸🌹🎈💝</div>
+        </div>
+      `;
+    };
+  </script>
+
+</body>
+</html>
